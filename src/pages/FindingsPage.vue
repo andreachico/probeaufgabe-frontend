@@ -7,8 +7,10 @@
           {{ visibleFindings.length }} von {{ findings.length }} Einträgen
         </div>
       </div>
-      <q-btn color="primary" icon="done_all" label="Auswahl lösen"
-        :disable="loading || !selected.length" @click="resolveSelected" />
+      <q-btn
+        color="primary" icon="done_all" label="Auswahl lösen"
+        :disable="loading || !selected.length" @click="resolveSelected"
+      />
     </div>
 
     <div class="row q-col-gutter-sm q-mb-md">
@@ -32,8 +34,10 @@
     </div>
 
     <div class="row items-center q-mb-md">
-      <q-btn-toggle v-model="sortDirection" dense rounded unelevated toggle-color="primary"
-        :options="[{ label: 'Aufsteigend', value: 'asc' }, { label: 'Absteigend', value: 'desc' }]" />
+      <q-btn-toggle
+        v-model="sortDirection" dense rounded unelevated toggle-color="primary"
+        :options="[{ label: 'Aufsteigend', value: 'asc' }, { label: 'Absteigend', value: 'desc' }]"
+      />
     </div>
 
     <q-banner v-if="error" class="bg-negative text-white q-mb-md" rounded>
@@ -52,16 +56,20 @@
       <div class="text-grey-7">Filter oder Volltextsuche können angepasst werden.</div>
     </div>
 
-    <q-table v-if="!loading && !error && visibleFindings.length" class="desktop-table"
-      :rows="visibleFindings" :columns="columns" row-key="id" selection="multiple"
-      v-model:selected="selected" :rows-per-page-options="[25, 50, 100, 0]">
+    <q-table
+      v-if="!loading && !error && visibleFindings.length" v-model:selected="selected"
+      class="desktop-table" :rows="visibleFindings" :columns="columns" row-key="id"
+      selection="multiple" :rows-per-page-options="[25, 50, 100, 0]"
+    >
       <template #body-cell-id="props">
         <q-td :props="props">{{ props.row.id }}</q-td>
       </template>
       <template #body-cell-title="props">
         <q-td :props="props">
-          <q-btn flat dense no-caps align="left" :label="props.row.title"
-            @click="openDetail(props.row, $event)" />
+          <q-btn
+            flat dense no-caps align="left" :label="props.row.title"
+            @click="openDetail(props.row, $event)"
+          />
         </q-td>
       </template>
       <template #body-cell-cve="props">
@@ -109,8 +117,10 @@
           <div class="row items-start no-wrap">
             <q-checkbox v-model="selected" :val="finding" />
             <div class="col">
-              <q-btn flat dense no-caps align="left" class="full-width text-left"
-                :label="finding.title" @click="openDetail(finding, $event)" />
+              <q-btn
+                flat dense no-caps align="left" class="full-width text-left"
+                :label="finding.title" @click="openDetail(finding, $event)"
+              />
               <div class="text-caption">{{ finding.cve || 'Keine CVE' }} · {{ assetLabel(finding) }}</div>
             </div>
           </div>
@@ -151,14 +161,19 @@
           </q-banner>
           <div class="q-mt-md">
             <strong>Beschreibung</strong>
+            <!-- eslint-disable-next-line vue/no-v-html -- Scanner HTML is sanitized in sanitizeScannerHtml(). -->
             <div class="scanner-description q-mt-sm" v-html="sanitizeScannerHtml(detail.description)" />
           </div>
         </q-card-section>
         <q-card-actions align="right">
-          <q-btn v-if="detail.status === 'open'" flat color="primary" label="Quittieren"
-            @click="updateStatus(detail, 'acknowledged')" />
-          <q-btn v-if="detail.status !== 'resolved'" color="primary" label="Als gelöst markieren"
-            @click="updateStatus(detail, 'resolved')" />
+          <q-btn
+            v-if="detail.status === 'open'" flat color="primary" label="Quittieren"
+            @click="updateStatus(detail, 'acknowledged')"
+          />
+          <q-btn
+            v-if="detail.status !== 'resolved'" color="primary" label="Als gelöst markieren"
+            @click="updateStatus(detail, 'resolved')"
+          />
         </q-card-actions>
       </q-card>
     </q-dialog>

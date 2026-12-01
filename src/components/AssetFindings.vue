@@ -115,6 +115,7 @@ onBeforeUnmount(() => {
 
       <template #body-cell-description="slotProps">
         <q-td :props="slotProps">
+          <!-- eslint-disable-next-line vue/no-v-html -- Scanner HTML is sanitized in sanitizeScannerHtml(). -->
           <div v-html="sanitizeScannerHtml(slotProps.row.description)" />
         </q-td>
       </template>
