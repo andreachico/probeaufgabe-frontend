@@ -65,6 +65,6 @@ Die drei schwersten Punkte wurden in `AssetFindings.vue` behoben:
 - Scanner-HTML wird vor `v-html` über `sanitizeScannerHtml()` bereinigt.
 - Laden und HTTP-Fehler werden sichtbar behandelt; der Fehlerbanner bietet einen Retry.
 - Mehrfachaktionen laufen parallel mit `Promise.allSettled()` und aktualisieren lokale Daten nur bei erfolgreichen Antworten.
-- Zusätzlich wurden Polling-Cleanup, eindeutiger `row-key`, Severity-Normalisierung und stale-Response-Schutz bereinigt.
+- Zusätzlich wurden Polling-Cleanup, eindeutiger `row-key="id"`, Severity-Normalisierung und stale-Response-Schutz bereinigt.
 
 Commit: 15ada99b852c260cc727795238e58efdb9c9999f
