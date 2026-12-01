@@ -12,7 +12,7 @@ Severity wird für Filter und Darstellung case-insensitiv normalisiert. Die Stan
 
 ## 3. Dubletten, fehlende Hostnamen und gemischte Zeitstempel
 
-Dubletten werden nicht still gelöscht. `markDuplicateIds()` markiert Findings mit derselben CVE und demselben Asset-Label als Dubletten, sodass sowohl der Datensatz als auch mögliche manuelle Bereinigung nachvollziehbar bleiben. Für eine stabile Produktlösung sollte das Asset-Label künftig zwingend über die IP identifiziert werden. Ein fehlender Hostname fällt in `assetLabel()` auf die IP zurück. ISO-Zeitstempel und Unix-Sekunden werden in `timestampToMillis()` normalisiert und über `formatTimestamp()` deutsch formatiert. Diese Logik liegt gemeinsam in `src/utils/findings.ts`.
+Dubletten werden nicht still gelöscht. `markDuplicateIds()` markiert Findings mit derselben CVE und derselben IP als Dubletten, sodass sowohl der Datensatz als auch mögliche manuelle Bereinigung nachvollziehbar bleiben. Ein fehlender Hostname fällt in `assetLabel()` auf die IP zurück. ISO-Zeitstempel und Unix-Sekunden werden in `timestampToMillis()` normalisiert und über `formatTimestamp()` deutsch formatiert. Diese Logik liegt gemeinsam in `src/utils/findings.ts`.
 
 ## 4. Änderungen für 50.000 Findings
 
@@ -22,11 +22,9 @@ Für 50.000 Findings würde die Datenmenge serverseitig paginiert, gesucht, gefi
 
 | Priorität | ToDo | Begründung | Schätzung (h) |
 | --- | --- | --- | --- |
-| 1 | Mobile Ansicht auf 375 px in einem Browser prüfen | Die Kernarbeit der Bereitschaft hängt davon ab, ob Filter, Auswahl und Detaildialog schnell bedienbar bleiben. | 0.5 |
-| 2 | Automatisierte Filter-, URL- und Dialogtests ergänzen | URL-Wiederherstellung und Tastaturfokus sind fehleranfällig und sollten in Vitest beziehungsweise einer Browser-Testumgebung abgesichert werden. | 1.0 |
-| 3 | Sanitizer gegen eine etablierte Bibliothek ersetzen | Eine DOM-basierte Bereinigung erfüllt die Aufgabe, eine produktionsreife Policy benötigt aber breitere Pflege und Tests. | 1.0 |
-| 4 | Asset-Dubletten nach IP statt darstellendem Label verknüpfen | Damit bleiben Dubletten stabil, auch wenn Hostnamen fehlen oder sich später ändern. | 0.5 |
-| 5 | API-Abbruch und Race-Condition-Schutz vereinheitlichen | Wiederholtes Laden und schnelleres Filtern können ältere Antworten überschreiben. | 0.5 |
+| 1 | Automatisierte Filter-, URL- und Dialogtests ergänzen | URL-Wiederherstellung und Tastaturfokus sind fehleranfällig und sollten in Vitest beziehungsweise einer Browser-Testumgebung abgesichert werden. | 1.0 |
+| 2 | Sanitizer gegen eine etablierte Bibliothek ersetzen | Eine DOM-basierte Bereinigung erfüllt die Aufgabe, eine produktionsreife Policy benötigt aber breitere Pflege und Tests. | 1.0 |
+| 3 | API-Abbruch und Race-Condition-Schutz vereinheitlichen | Wiederholtes Laden und schnelleres Filtern können ältere Antworten überschreiben. | 0.5 |
 
 ## KI-Nutzung
 
