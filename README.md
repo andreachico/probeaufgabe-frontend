@@ -70,8 +70,8 @@ src/
   main.ts, router.ts, App.vue
 tests/                 Vitest-Tests
 AUFGABE.md             Aufgabenbeschreibung
-DECISIONS.md           Vorlage für Teil 3
-REVIEW.md              Vorlage für Teil 2
+DECISIONS.md           Entscheidungen und KI-Nutzung
+REVIEW.md              Code-Review und behobene Punkte
 ```
 
 Die Quasar-Komponenten werden über `@quasar/vite-plugin` automatisch importiert. Die Brand-Farbe primary ist auf #e91e63 gesetzt, Sprache ist Deutsch. Material Icons sind eingebunden, `q-icon name="..."` funktioniert also direkt.
