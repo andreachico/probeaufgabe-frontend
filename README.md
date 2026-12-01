@@ -77,3 +77,5 @@ REVIEW.md              Vorlage für Teil 2
 Die Quasar-Komponenten werden über `@quasar/vite-plugin` automatisch importiert. Die Brand-Farbe primary ist auf #e91e63 gesetzt, Sprache ist Deutsch. Material Icons sind eingebunden, `q-icon name="..."` funktioniert also direkt.
 
 Die Testdaten sind erfunden. CVE-Kennungen sind real, CVSS-Werte und Beschreibungen teils vereinfacht. Hostnamen und IP-Adressen gehören zu keinem echten Netz.
+=======
+# probeaufgabe-frontend
