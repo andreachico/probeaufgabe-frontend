@@ -47,7 +47,7 @@ export function assetLabel(finding: RawFinding): string {
 
 export function duplicateKey(finding: RawFinding): string {
   const cve = finding.cve?.trim().toUpperCase()
-  return `${cve || 'NO-CVE'}|${assetLabel(finding)}`
+  return `${cve || 'NO-CVE'}|${finding.asset.ip}`
 }
 
 export function markDuplicateIds(findings: RawFinding[]): Set<string> {

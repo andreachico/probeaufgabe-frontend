@@ -49,7 +49,10 @@ describe('Finding utilities', () => {
     expect(assetLabel(noHostname)).toBe('10.0.0.20')
 
     const first = finding({ id: 'f-a' })
-    const second = finding({ id: 'f-b' })
+    const second = finding({
+      id: 'f-b',
+      asset: { hostname: 'srv-test-renamed', ip: '10.0.0.10' },
+    })
     expect(markDuplicateIds([first, second])).toEqual(new Set(['f-a', 'f-b']))
   })
 })
