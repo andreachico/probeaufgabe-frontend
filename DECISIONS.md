@@ -1,6 +1,6 @@
 # Entscheidungen
 
-Zeitaufwand: ca. 3–4 Stunden
+Zeitaufwand: ca. 3 Stunden
 
 ## 1. Volle Spaltenansicht und Smartphone-Bereitschaft
 
@@ -25,6 +25,10 @@ Für 50.000 Findings würde die Datenmenge serverseitig paginiert, gesucht, gefi
 | 1 | Automatisierte Filter-, URL- und Dialogtests ergänzen | URL-Wiederherstellung und Tastaturfokus sind fehleranfällig und sollten in Vitest beziehungsweise einer Browser-Testumgebung abgesichert werden. | 1.0 |
 | 2 | Sanitizer gegen eine etablierte Bibliothek ersetzen | Eine DOM-basierte Bereinigung erfüllt die Aufgabe, eine produktionsreife Policy benötigt aber breitere Pflege und Tests. | 1.0 |
 | 3 | API-Abbruch und Race-Condition-Schutz vereinheitlichen | Wiederholtes Laden und schnelleres Filtern können ältere Antworten überschreiben. | 0.5 |
+
+## Git-Branching
+
+Für die Umsetzung wurde `develop` als Integrations- und Entwicklungsbranch verwendet. Feature-Arbeiten wurden auf separaten Branches umgesetzt und anschließend nach `develop` gemergt. `main` bleibt unverändert als Ausgangsstand; in einem realen Projekt wäre sie typischerweise die stabile Release-Basis. Diese Trennung ist für die Abgabe nachvollziehbar und zeigt, wie integrierte Arbeit vor einem späteren Release geprüft werden kann.
 
 ## KI-Nutzung
 
