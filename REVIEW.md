@@ -67,4 +67,4 @@ Die drei schwersten Punkte wurden in `AssetFindings.vue` behoben:
 - Mehrfachaktionen laufen parallel mit `Promise.allSettled()` und aktualisieren lokale Daten nur bei erfolgreichen Antworten.
 - Zusätzlich wurden Polling-Cleanup, eindeutiger `row-key="id"`, Severity-Normalisierung und stale-Response-Schutz bereinigt.
 
-Commit: 15ada99b852c260cc727795238e58efdb9c9999f
+Commit: [`15ada99b852c260cc727795238e58efdb9c9999f`](https://github.com/andreachico/probeaufgabe-frontend/commit/15ada99b852c260cc727795238e58efdb9c9999f)
